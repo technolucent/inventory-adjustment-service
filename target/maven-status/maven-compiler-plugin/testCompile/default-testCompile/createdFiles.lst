@@ -1,0 +1,3 @@
+com/technolucent/inventory/integration/AbstractIntegrationTest.class
+com/technolucent/inventory/integration/DuplicateEventIT.class
+com/technolucent/inventory/integration/ConcurrentSkuUpdateIT.class
