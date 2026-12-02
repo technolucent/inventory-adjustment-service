@@ -3,6 +3,7 @@
 /home/technolucent/projects/inventory-adjustment-service/src/main/java/com/technolucent/inventory/infrastructure/persistence/AdjustmentRepository.java
 /home/technolucent/projects/inventory-adjustment-service/src/main/java/com/technolucent/inventory/infrastructure/persistence/DeadLetterRepository.java
 /home/technolucent/projects/inventory-adjustment-service/src/main/java/com/technolucent/inventory/infrastructure/persistence/LedgerRepository.java
+/home/technolucent/projects/inventory-adjustment-service/src/main/java/com/technolucent/inventory/infrastructure/persistence/SkuQuantityEntity.java
 /home/technolucent/projects/inventory-adjustment-service/src/main/java/com/technolucent/inventory/domain/Adjustment.java
 /home/technolucent/projects/inventory-adjustment-service/src/main/java/com/technolucent/inventory/infrastructure/persistence/OutboxRepository.java
 /home/technolucent/projects/inventory-adjustment-service/src/main/java/com/technolucent/inventory/infrastructure/persistence/ProcessedEventRepository.java
@@ -12,6 +13,7 @@
 /home/technolucent/projects/inventory-adjustment-service/src/main/java/com/technolucent/inventory/domain/exception/DuplicateEventException.java
 /home/technolucent/projects/inventory-adjustment-service/src/main/java/com/technolucent/inventory/application/OutboxPoller.java
 /home/technolucent/projects/inventory-adjustment-service/src/main/java/com/technolucent/inventory/domain/exception/InvalidAdjustmentException.java
+/home/technolucent/projects/inventory-adjustment-service/src/main/java/com/technolucent/inventory/infrastructure/persistence/InventoryLedgerEntry.java
 /home/technolucent/projects/inventory-adjustment-service/src/main/java/com/technolucent/inventory/domain/AdjustmentApplied.java
 /home/technolucent/projects/inventory-adjustment-service/src/main/java/com/technolucent/inventory/application/AdjustmentService.java
 /home/technolucent/projects/inventory-adjustment-service/src/main/java/com/technolucent/inventory/application/IdempotentConsumer.java

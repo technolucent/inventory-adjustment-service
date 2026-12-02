@@ -3,33 +3,35 @@
 Event-driven inventory adjustments with PostgreSQL outbox, idempotency, and optimistic locking.
 
 ## Problem
-Process cycle-count adjustments reliably without duplicates or lost updates.
+
+Process cycle-count adjustments reliably without duplicates or lost updates under concurrent access.
 
 ## Solution
+
+- Single transactional write: stock update + ledger + outbox
 - Idempotent consumer (dedupe by event ID)
-- Single transaction: processed event + adjustment + ledger + outbox
 - Optimistic locking (`@Version`) on stock row
-- Dead-letter for invalid adjustments
-- Outbox poller for reliable publishing
+- Dead-letter queue for invalid adjustments
+- Outbox poller for reliable event publishing
 
 ## Failure Handling
 
 | Scenario | Behavior |
 |----------|----------|
 | Duplicate event | Ack and drop |
-| Invalid adjustment | Dead-letter immediately |
-| Transient DB error | Retry then DLQ |
-| Concurrent update | OptimisticLockException → retry |
-| Out-of-order (no initial count) | Reject to DLQ |
+| Invalid adjustment (delta = 0) | Dead-letter immediately |
+| Transient DB / lock error | Retry with backoff, then DLQ |
+| Concurrent update on same SKU | OptimisticLockException → retry |
+| Adjustment before initial count | Reject to DLQ |
 
 ## Quick Start
+
 ```bash
 docker compose up -d
-./mvnw spring-boot:run
+mvn spring-boot:run
 
-## TESTS
-DuplicateEventIT
-OutOfOrderEventIT
-DbFailureMidTransactionIT
-ConcurrentSkuUpdateIT
-DeadLetterIT
+## API
+curl -X POST http://localhost:8080/adjustments \
+  -H "Content-Type: application/json" \
+  -d '{"sku":"SKU1","delta":10,"reason":"CYCLE_COUNT","eventId":"evt-1"}'
+
