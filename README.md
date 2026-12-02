@@ -24,6 +24,10 @@ Process cycle-count adjustments reliably without duplicates or lost updates unde
 | Concurrent update on same SKU | OptimisticLockException → retry |
 | Adjustment before initial count | Reject to DLQ |
 
+## Idempotency
+
+Duplicate events with the same `eventId` are ignored. The consumer checks `processed_events` before applying any adjustment. A second request with an already-seen event ID returns success without changing stock or writing a new ledger row.
+
 ## Quick Start
 
 ```bash
