@@ -1,26 +1,29 @@
 package com.technolucent.inventory.api;
 
-import com.technolucent.inventory.application.AdjustmentService;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import com.technolucent.inventory.application.IdempotentConsumer;
 import com.technolucent.inventory.domain.Adjustment;
 import com.technolucent.inventory.domain.AdjustmentReason;
-import org.springframework.web.bind.annotation.*;
 
 @RestController
 @RequestMapping("/adjustments")
 public class AdjustmentController {
 
-    private final AdjustmentService adjustmentService;
+    private final IdempotentConsumer consumer;
 
-    public AdjustmentController(AdjustmentService adjustmentService) {
-        this.adjustmentService = adjustmentService;
+    public AdjustmentController(IdempotentConsumer consumer) {
+        this.consumer = consumer;
     }
 
     @PostMapping
     public void adjust(@RequestBody AdjustmentRequest req) {
         Adjustment adj = new Adjustment(req.sku(), req.delta(), req.reason(), req.eventId());
-        adjustmentService.apply(adj);
+        consumer.consume(req.eventId(), adj);
     }
 
-    public record AdjustmentRequest(String sku, int delta, AdjustmentReason reason, String eventId) {
-    }
+    public record AdjustmentRequest(String sku, int delta, AdjustmentReason reason, String eventId) {}
 }
