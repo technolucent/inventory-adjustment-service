@@ -1,0 +1,9 @@
+/home/technolucent/projects/inventory-adjustment-service/src/test/java/com/technolucent/inventory/integration/DbFailureMidTransactionIT.java
+/home/technolucent/projects/inventory-adjustment-service/src/test/java/com/technolucent/inventory/integration/AbstractIntegrationTest.java
+/home/technolucent/projects/inventory-adjustment-service/src/test/java/com/technolucent/inventory/integration/OutOfOrderEventIT.java
+/home/technolucent/projects/inventory-adjustment-service/src/test/java/com/technolucent/inventory/integration/ConcurrentSkuUpdateIT.java
+/home/technolucent/projects/inventory-adjustment-service/src/test/java/com/technolucent/inventory/application/IdempotentConsumerTest.java
+/home/technolucent/projects/inventory-adjustment-service/src/test/java/com/technolucent/inventory/integration/DuplicateEventIT.java
+/home/technolucent/projects/inventory-adjustment-service/src/test/java/com/technolucent/inventory/domain/AdjustmentRulesTest.java
+/home/technolucent/projects/inventory-adjustment-service/src/test/java/com/technolucent/inventory/integration/DeadLetterIT.java
+/home/technolucent/projects/inventory-adjustment-service/src/test/java/com/technolucent/inventory/application/AdjustmentServiceTest.java
